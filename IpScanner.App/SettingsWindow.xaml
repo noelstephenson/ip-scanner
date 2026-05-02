@@ -1,0 +1,147 @@
+<Window x:Class="IpScanner.App.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Settings"
+        Height="430"
+        Width="520"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="#0E1420">
+    <Grid Margin="18">
+        <Grid.Resources>
+            <Style x:Key="DialogButtonStyle" TargetType="Button">
+                <Setter Property="Foreground" Value="#DCE8FB" />
+                <Setter Property="Background" Value="#162336" />
+                <Setter Property="BorderBrush" Value="#304A69" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Padding" Value="12,6" />
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="MinHeight" Value="34" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="OuterBorder"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="12"
+                                    Padding="{TemplateBinding Padding}">
+                                <ContentPresenter HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="OuterBorder" Property="Opacity" Value="0.95" />
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="OuterBorder" Property="Opacity" Value="0.82" />
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter TargetName="OuterBorder" Property="Opacity" Value="0.45" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="DialogPrimaryButtonStyle" TargetType="Button" BasedOn="{StaticResource DialogButtonStyle}">
+                <Setter Property="Foreground" Value="#DCE8FB" />
+                <Setter Property="Background" Value="#162336" />
+                <Setter Property="BorderBrush" Value="#304A69" />
+            </Style>
+        </Grid.Resources>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock FontSize="24"
+                   FontWeight="SemiBold"
+                   Foreground="#ECF3FF"
+                   Text="Settings" />
+
+        <TextBlock Grid.Row="1"
+                   Margin="0,12,0,8"
+                   Foreground="#A7B7D1"
+                   Text="Default ports" />
+
+        <TextBox x:Name="DefaultPortsTextBox"
+                 Grid.Row="2"
+                 Height="32"
+                 VerticalContentAlignment="Center"
+                 Foreground="#ECF3FF"
+                 Background="#101A2B"
+                 BorderBrush="#2E476D"
+                 Text="{Binding DefaultPorts, UpdateSourceTrigger=PropertyChanged}" />
+
+        <StackPanel Grid.Row="3" Margin="0,16,0,0">
+            <TextBlock Foreground="#A7B7D1"
+                       Text="Default IP / CIDR ranges" />
+            <Grid Margin="0,8,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBox x:Name="NewRangeTextBox"
+                         Height="32"
+                         VerticalContentAlignment="Center"
+                         Foreground="#ECF3FF"
+                         Background="#101A2B"
+                         BorderBrush="#2E476D" />
+
+                <Button Grid.Column="1"
+                        Margin="10,0,10,0"
+                        Style="{StaticResource DialogButtonStyle}"
+                        Padding="12,6"
+                        Click="AddRange_Click"
+                        Content="Add" />
+
+                <Button Grid.Column="2"
+                        Style="{StaticResource DialogButtonStyle}"
+                        Padding="12,6"
+                        Click="RemoveRange_Click"
+                        Content="Remove" />
+            </Grid>
+        </StackPanel>
+
+        <ListBox x:Name="DefaultRangesListBox"
+                 Grid.Row="4"
+                 Margin="0,12,0,0"
+                 Foreground="#ECF3FF"
+                 Background="#101A2B"
+                 BorderBrush="#2E476D" />
+
+        <Grid Grid.Row="5" Margin="0,18,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <TextBlock VerticalAlignment="Center"
+                       Foreground="#A7B7D1"
+                       Text="Examples: 192.168.1.0/24, 10.0.0.15 or 192.168.1.1-192.168.1.20" />
+
+            <Button Grid.Column="1"
+                    Margin="0,0,10,0"
+                    Style="{StaticResource DialogPrimaryButtonStyle}"
+                    Padding="14,8"
+                    Click="Save_Click"
+                    Content="Save" />
+
+            <Button Grid.Column="2"
+                    Style="{StaticResource DialogButtonStyle}"
+                    Padding="14,8"
+                    Click="Cancel_Click"
+                    Content="Cancel" />
+        </Grid>
+    </Grid>
+</Window>
