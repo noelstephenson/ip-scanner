@@ -1,0 +1,166 @@
+<Window x:Class="IpScanner.App.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="About"
+        Icon="Assets/app.ico"
+        Height="560"
+        Width="760"
+        MinHeight="520"
+        MinWidth="700"
+        WindowStartupLocation="CenterOwner"
+        Background="#0E1420">
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#ECF3FF" />
+        </Style>
+        <Style x:Key="GhostButtonStyle" TargetType="Button">
+            <Setter Property="Foreground" Value="#DCE8FB" />
+            <Setter Property="Background" Value="#162336" />
+            <Setter Property="BorderBrush" Value="#304A69" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="12,6" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="MinHeight" Value="34" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="OuterBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="12"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="OuterBorder" Property="Opacity" Value="0.95" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="OuterBorder" Property="Opacity" Value="0.82" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="OuterBorder" Property="Opacity" Value="0.45" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Background="#162032"
+                CornerRadius="16"
+                Padding="18">
+            <DockPanel>
+                <Border Width="64"
+                        Height="64"
+                        CornerRadius="14"
+                        Background="#101A2B"
+                        BorderBrush="#304A69"
+                        BorderThickness="1"
+                        Padding="10"
+                        Margin="0,0,16,0">
+                    <Image Source="Assets/app.ico" Stretch="Uniform" />
+                </Border>
+                <StackPanel>
+                    <TextBlock FontSize="28"
+                               FontWeight="Bold"
+                               Text="About" />
+                    <TextBlock Margin="0,8,0,0"
+                               FontSize="16"
+                               FontWeight="SemiBold"
+                               Text="IP scanner version 1.0.0" />
+                    <TextBlock Margin="0,8,0,0"
+                               Foreground="#A7B7D1"
+                               Text="ip-scanner is brought to you by Smart Web Apps." />
+                    <TextBlock Foreground="#A7B7D1"
+                               Text="Smart Web Apps builds fast, practical tools that stay simple to use and easy to trust." />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="1"
+                      Margin="0,16,0,16"
+                      VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <Border Background="#162032"
+                        CornerRadius="16"
+                        Padding="18"
+                        Margin="0,0,0,14">
+                    <StackPanel>
+                        <TextBlock FontSize="20"
+                                   FontWeight="SemiBold"
+                                   Text="About Smart Web Apps" />
+                        <TextBlock Margin="0,12,0,0"
+                                   Foreground="#DCE8FB"
+                                   TextWrapping="Wrap"
+                                   Text="Smart Web Apps was created to provide fast, reliable, and completely free tools that just work. Whether you need to create bingo cards, format data, convert values, or generate something useful quickly, the focus stays on speed, clarity, and accessibility." />
+                    </StackPanel>
+                </Border>
+
+                <Border Background="#162032"
+                        CornerRadius="16"
+                        Padding="18"
+                        Margin="0,0,0,14">
+                    <StackPanel>
+                        <TextBlock FontSize="20"
+                                   FontWeight="SemiBold"
+                                   Text="Why We Exist" />
+                        <TextBlock Margin="0,12,0,0"
+                                   Foreground="#DCE8FB"
+                                   TextWrapping="Wrap"
+                                   Text="A lot of utility websites are overloaded with pop-ups, cluttered interfaces, or unnecessary sign-ups. This project takes the opposite approach." />
+                        <TextBlock Margin="0,12,0,0"
+                                   FontWeight="SemiBold"
+                                   Text="Speed and performance with quick load times" />
+                        <TextBlock Margin="0,6,0,0"
+                                   FontWeight="SemiBold"
+                                   Text="Mobile-friendly and easy to use" />
+                        <TextBlock Margin="0,6,0,0"
+                                   FontWeight="SemiBold"
+                                   Text="Privacy-focused whenever possible" />
+                        <TextBlock Margin="0,6,0,0"
+                                   FontWeight="SemiBold"
+                                   Text="Clean, distraction-free usability" />
+                        <TextBlock Margin="0,6,0,0"
+                                   FontWeight="SemiBold"
+                                   Text="Practical tools people actually need" />
+                    </StackPanel>
+                </Border>
+
+                <Border Background="#162032"
+                        CornerRadius="16"
+                        Padding="18">
+                    <StackPanel>
+                        <TextBlock FontSize="20"
+                                   FontWeight="SemiBold"
+                                   Text="About the Developer" />
+                        <TextBlock Margin="0,12,0,0"
+                                   Foreground="#DCE8FB"
+                                   TextWrapping="Wrap"
+                                   Text="This project is built from decades of hands-on technology experience, including end-user support, practical troubleshooting, and user-friendly web development. The aim is to make technology feel dependable, approachable, and genuinely useful." />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right">
+            <Button Style="{StaticResource GhostButtonStyle}"
+                    Click="Close_Click"
+                    Content="Close" />
+        </StackPanel>
+    </Grid>
+</Window>

@@ -135,6 +135,12 @@ IpScanner.App/
 - WinSCP actions require WinSCP to be installed and discoverable on the machine.
 - Very large ranges are supported, but scan duration still depends on timeout, concurrency, and target responsiveness.
 
+## License
+
+This project is licensed under the GNU General Public License, version 3.
+
+See [LICENSE](LICENSE) for the full text.
+
 ## Status
 
 This project is already usable as a native LAN scanner and includes export, filtering, persistent settings, port-aware launch actions, and MAC vendor lookup.

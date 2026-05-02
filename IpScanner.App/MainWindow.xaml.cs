@@ -111,6 +111,26 @@ public partial class MainWindow : Window
         }
     }
 
+    private void About_Click(object sender, RoutedEventArgs e)
+    {
+        var dialog = new AboutWindow
+        {
+            Owner = this
+        };
+
+        dialog.ShowDialog();
+    }
+
+    private void Disclaimer_Click(object sender, RoutedEventArgs e)
+    {
+        var dialog = new DisclaimerWindow
+        {
+            Owner = this
+        };
+
+        dialog.ShowDialog();
+    }
+
     private void ResultsGrid_LoadingRow(object sender, DataGridRowEventArgs e)
     {
         if (e.Row.ContextMenu is not null)

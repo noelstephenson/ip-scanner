@@ -1,0 +1,148 @@
+<Window x:Class="IpScanner.App.DisclaimerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Disclaimer"
+        Icon="Assets/app.ico"
+        Height="520"
+        Width="760"
+        MinHeight="480"
+        MinWidth="700"
+        WindowStartupLocation="CenterOwner"
+        Background="#0E1420">
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#ECF3FF" />
+        </Style>
+        <Style x:Key="GhostButtonStyle" TargetType="Button">
+            <Setter Property="Foreground" Value="#DCE8FB" />
+            <Setter Property="Background" Value="#162336" />
+            <Setter Property="BorderBrush" Value="#304A69" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="12,6" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="MinHeight" Value="34" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="OuterBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="12"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="OuterBorder" Property="Opacity" Value="0.95" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="OuterBorder" Property="Opacity" Value="0.82" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="OuterBorder" Property="Opacity" Value="0.45" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Background="#162032"
+                CornerRadius="16"
+                Padding="18">
+            <DockPanel>
+                <Border Width="64"
+                        Height="64"
+                        CornerRadius="14"
+                        Background="#101A2B"
+                        BorderBrush="#304A69"
+                        BorderThickness="1"
+                        Padding="10"
+                        Margin="0,0,16,0">
+                    <Image Source="Assets/app.ico" Stretch="Uniform" />
+                </Border>
+                <StackPanel>
+                    <TextBlock FontSize="28"
+                               FontWeight="Bold"
+                               Text="Disclaimer" />
+                    <TextBlock Margin="0,8,0,0"
+                               Foreground="#A7B7D1"
+                               Text="For Entertainment and General Use" />
+                    <TextBlock Margin="0,6,0,0"
+                               Foreground="#DCE8FB"
+                               Text="This program is provided for entertainment, convenience, and general informational use only." />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="1"
+                      Margin="0,16,0,16"
+                      VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <Border Background="#162032"
+                        CornerRadius="16"
+                        Padding="18"
+                        Margin="0,0,0,14">
+                    <StackPanel>
+                        <TextBlock FontSize="20"
+                                   FontWeight="SemiBold"
+                                   Text="Use At Your Own Discretion" />
+                        <TextBlock Margin="0,12,0,0"
+                                   Foreground="#DCE8FB"
+                                   TextWrapping="Wrap"
+                                   Text="While we aim to keep the tools, generated outputs, and content accurate and useful, we make no guarantees about completeness, correctness, reliability, availability, or suitability for any specific purpose." />
+                    </StackPanel>
+                </Border>
+
+                <Border Background="#162032"
+                        CornerRadius="16"
+                        Padding="18"
+                        Margin="0,0,0,14">
+                    <StackPanel>
+                        <TextBlock FontSize="20"
+                                   FontWeight="SemiBold"
+                                   Text="No Liability" />
+                        <TextBlock Margin="0,12,0,0"
+                                   Foreground="#DCE8FB"
+                                   TextWrapping="Wrap"
+                                   Text="We accept no responsibility for inaccuracies, omissions, interruptions, technical problems, third-party content, or any loss, damage, or inconvenience resulting from the use of this software or its outputs." />
+                    </StackPanel>
+                </Border>
+
+                <Border Background="#162032"
+                        CornerRadius="16"
+                        Padding="18">
+                    <StackPanel>
+                        <TextBlock FontSize="20"
+                                   FontWeight="SemiBold"
+                                   Text="Please Verify Important Results" />
+                        <TextBlock Margin="0,12,0,0"
+                                   Foreground="#DCE8FB"
+                                   TextWrapping="Wrap"
+                                   Text="If you rely on generated data, exported files, printing, or scheduling for a real event, review and verify the results yourself before using them." />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right">
+            <Button Style="{StaticResource GhostButtonStyle}"
+                    Click="Close_Click"
+                    Content="Close" />
+        </StackPanel>
+    </Grid>
+</Window>

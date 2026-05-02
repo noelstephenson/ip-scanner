@@ -5,6 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
         Title="IP Scanner"
+        Icon="Assets/app.ico"
         Height="720"
         Width="1180"
         MinHeight="640"
@@ -298,6 +299,10 @@
             </MenuItem>
             <MenuItem Header="Edit">
                 <MenuItem Header="Settings" Click="Settings_Click" />
+            </MenuItem>
+            <MenuItem Header="Help">
+                <MenuItem Header="About" Click="About_Click" />
+                <MenuItem Header="Disclaimer" Click="Disclaimer_Click" />
             </MenuItem>
         </Menu>
 
